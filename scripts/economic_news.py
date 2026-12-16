@@ -23,6 +23,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from notify_stocks_telegram import send as telegram_send
+from institutional_calendar import plan_institutional
 
 UTC = timezone.utc
 TORONTO = ZoneInfo("America/Toronto")
@@ -243,15 +244,27 @@ def main():
     state_dir = Path(os.environ.get("NEWS_STATE_DIR", str(Path.home()/".local/state/libertyvip-news")))
     state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     with database(state_dir / "news.sqlite3") as db:
-        events, checked = cached_calendar(db, now)
-        planned = plan(events, now, checked)
+        # Exchange-calendar reminders remain available if the economic feed
+        # is temporarily down. Neither module disables the other.
+        planned = plan_institutional(now, TORONTO)
+        calendar_available = True
+        try:
+            events, checked = cached_calendar(db, now)
+            planned += plan(events, now, checked)
+        except (RuntimeError, ValueError):
+            LOG.error("USD calendar unavailable; institutional calendar remains independent")
+            calendar_available = False
         if args.preview_today:
+            if not calendar_available:
+                raise RuntimeError("Cannot preview an unavailable economic calendar")
             forced = now.astimezone(TORONTO).replace(hour=6, minute=0, second=0, microsecond=0).astimezone(UTC)
             planned = plan(events, forced, checked)
         if args.announce:
             planned = [("activation:v1", "✅ ANNONCES ÉCONOMIQUES USD ACTIVÉES\n\n"
                         "Le calendrier USD de Forex Factory sera publié ici chaque matin à 6 h (heure du Québec). "
                         "Rappels environ 15 minutes avant les annonces à fort impact, regroupés lorsqu’elles sont simultanées.\n\n"
+                        "OPEX, période de Triple Witching, VIXpiration et renouvellement attendu JHEQX : rappels la veille à 18 h et le jour même à 6 h. "
+                        "Les dates indicatives et les opérations non confirmées seront identifiées comme telles.\n\n"
                         "Prévisions et chiffres précédents inclus lorsqu’ils sont disponibles. "
                         "Les résultats réels ne sont pas fournis par l’export. Horaires indicatifs et révisables.\n\nSource : " + CALENDAR)]
         if not args.send:
@@ -267,6 +280,8 @@ def main():
         for key, text in planned:
             deliver(db, key, text, now, lambda message: telegram_send(token, chat, topic, message))
         put_meta(db, "last_tick", now.isoformat())
+        if calendar_available:
+            put_meta(db, "last_calendar_tick", now.isoformat())
 
 
 if __name__ == "__main__":

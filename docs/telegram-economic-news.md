@@ -13,6 +13,18 @@ Default behavior (America/Toronto, including summer/winter time):
   the release. The morning digest has a 15-minute catch-up window.
 - No claimed actual results: the official weekly JSON has no actual field.
 - Midnight/holiday rows are labelled conservatively; no timed midnight alerts.
+- Institutional calendar notices: the previous day at 18:00 and event day at
+  06:00, in the same News topic. OPEX/quarterly expiries, VIX monthly expiries
+  and expected JHEQX quarterly resets. These are calendar notices, not observed
+  dealer flows or directional trading signals.
+
+Institutional dates use NYSE holidays, OCC options calendars, Cboe listed
+expiries/rules and JPMorgan reset documentation. Coverage is explicitly 2026
+and 2027. Dates computed from rules are labelled indicative, not confirmed.
+June 2027 has a product-specific OCC/CME divergence and is flagged. December
+2027 VIX has conflicting calendars: no definitive expiry alert is emitted;
+a calendar-review notice appears on December 1. Unknown future years are
+suspended with a one-time notice, while USD economic news continues.
 
 The systemd timer checks every 30 seconds, but the export is requested at
 most once per hour, including after errors. A cache up to six hours old may
@@ -36,7 +48,8 @@ Use an isolated `/opt/libertyvip-news` directory, service account
 bot token, intended supergroup and News topic, plus `TELEGRAM_NEWS_ENABLED=true`.
 Never commit, print, or upload that file without encryption.
 
-Copy `scripts/economic_news.py` and `scripts/notify_stocks_telegram.py` into
+Copy `scripts/economic_news.py`, `scripts/institutional_calendar.py` and
+`scripts/notify_stocks_telegram.py` into
 the isolated directory. Python 3.10+ and system timezone data are sufficient;
 the service has no third-party Python dependency.
 
