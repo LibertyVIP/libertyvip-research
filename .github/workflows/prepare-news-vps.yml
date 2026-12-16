@@ -32,7 +32,7 @@ jobs:
           # repurposed to export configuration to a different recipient.
           if datetime.now(timezone.utc) > datetime.fromisoformat('2026-12-16T17:23:06.588283+00:00'):
               raise SystemExit('One-time transfer window expired')
-          public_key = base64.b64decode('milEdP+C6XqwFXPaocbSuG+SFNKdogDGNdaUb9O4SFM=', validate=True)
+          public_key = base64.b64decode('+ZZaLgPXsWUSQS8x7/n9Zkkc3hZ8nhiMAWnviIGghQA=', validate=True)
           if len(public_key) != 32:
               raise SystemExit('Invalid one-time public key')
           fields = ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'TELEGRAM_NEWS_TOPIC_ID']
