@@ -1,0 +1,41 @@
+name: Requested News alert example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  example:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send clearly marked example to News
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_NEWS_TOPIC_ID: ${{ secrets.TELEGRAM_NEWS_TOPIC_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'scripts')
+          from notify_stocks_telegram import send
+          chat = int(os.environ['TELEGRAM_CHAT_ID'])
+          topic = int(os.environ['TELEGRAM_NEWS_TOPIC_ID'])
+          if (chat, topic) != (-1003985766961, 2982):
+              raise SystemExit('Unexpected destination')
+          text = ('🧪 TEST — EXEMPLE D’ALERTE\n'
+                  'Démonstration uniquement : aucune annonce réelle signalée.\n\n'
+                  '🔴 USD — ANNONCE À FORT IMPACT\n'
+                  'Événement fictif : inflation américaine (CPI)\n'
+                  'Heure illustrative : 8 h 30 (Toronto)\n'
+                  '⏳ Rappel : 15 minutes avant\n\n'
+                  'Prévision : non fournie dans cet exemple\n'
+                  'Précédent : non fourni dans cet exemple\n\n'
+                  'Le rappel réel indiquera les valeurs disponibles dans le calendrier Forex Factory. '
+                  'Aucun résultat publié n’est inclus dans ce flux.\n\n'
+                  '⚠️ Volatilité possible autour de l’annonce. Respectez votre plan de risque.\n\n'
+                  '🧪 FIN DU TEST — ce message ne constitue pas un signal de trading.')
+          send(os.environ['TELEGRAM_BOT_TOKEN'], chat, topic, text)
+          print('Example delivery confirmed in News')
+          PY
