@@ -1,0 +1,23 @@
+[Unit]
+Description=LibertyVIP USD economic calendar and Telegram reminders
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=libertyvip-news
+Group=libertyvip-news
+EnvironmentFile=/etc/libertyvip-news.env
+Environment=NEWS_STATE_DIR=/var/lib/libertyvip-news
+ExecStart=/usr/bin/python3 /opt/libertyvip-news/economic_news.py --send
+WorkingDirectory=/opt/libertyvip-news
+StateDirectory=libertyvip-news
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=100
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/libertyvip-news
+
