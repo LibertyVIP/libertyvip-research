@@ -31,8 +31,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Test Finviz parser
-        run: python -m unittest discover -s scripts -p test_finviz_watchlist.py
+      - name: Test stock watchlist and Telegram notifications
+        run: python -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Refresh Finviz watchlist
         run: python scripts/update_finviz_watchlist.py
@@ -46,5 +46,18 @@ jobs:
             echo "No changes to publish."
           else
             git commit -m "Update LibertyVIP Finviz watchlist"
-            git push
+            for attempt in 1 2 3; do
+              if git push; then break; fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              git pull --rebase origin "$GITHUB_REF_NAME"
+            done
           fi
+
+      - name: Publish watchlist to configured Telegram topic
+        if: vars.TELEGRAM_STOCKS_ENABLED == 'true' && github.ref == 'refs/heads/main'
+        env:
+          TELEGRAM_STOCKS_ENABLED: ${{ vars.TELEGRAM_STOCKS_ENABLED }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_STOCKS_TOPIC_ID: ${{ secrets.TELEGRAM_STOCKS_TOPIC_ID }}
+        run: python scripts/notify_stocks_telegram.py --send
