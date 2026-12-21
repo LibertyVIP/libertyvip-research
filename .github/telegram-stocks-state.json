@@ -1,7 +1,7 @@
 {
-  "status": "sent",
-  "fingerprint": "fbbb88bf23668e77e208c318d13d77ffc8f66583a05fb0695ca306d7bd62727a",
-  "generated": "2026-12-16 14:50:36 UTC",
+  "status": "pending",
+  "fingerprint": "c3e1513d281482f61139b75a4fe0d00e8580b87ece718d6de051681570e3b6b2",
+  "generated": "2026-12-21 22:04:34 UTC",
   "tickers": [
     "AVGO",
     "LLY",
@@ -11,12 +11,14 @@
     "ANET",
     "TXN",
     "SHOP",
-    "KLAC",
     "APH",
+    "KLAC",
     "ADI",
     "APP",
     "FTNT",
+    "STX",
     "ABNB",
+    "CTAS",
     "CDNS",
     "MNST",
     "VRT",
@@ -24,9 +26,11 @@
     "FAST",
     "KEYS",
     "A",
+    "FNV",
     "VEEV",
     "CIEN",
     "ILMN",
+    "DXCM",
     "ATI",
     "VRSK",
     "WST",
@@ -35,8 +39,9 @@
     "MANH",
     "RMBS",
     "CGNX",
+    "GLBE",
     "FORM",
-    "EXPO",
-    "PAY"
+    "PAY",
+    "EXPO"
   ]
 }
