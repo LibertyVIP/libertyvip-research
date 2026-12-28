@@ -1,7 +1,7 @@
 {
-  "status": "sent",
-  "fingerprint": "c3e1513d281482f61139b75a4fe0d00e8580b87ece718d6de051681570e3b6b2",
-  "generated": "2026-12-21 22:04:34 UTC",
+  "status": "pending",
+  "fingerprint": "e0c3cc1e7b1894050e48b9df795c2a20121372237e4c53e416c353e00d6548d4",
+  "generated": "2026-12-28 23:49:56 UTC",
   "tickers": [
     "AVGO",
     "LLY",
@@ -19,8 +19,8 @@
     "STX",
     "ABNB",
     "CTAS",
-    "CDNS",
     "MNST",
+    "CDNS",
     "VRT",
     "MPWR",
     "FAST",
@@ -29,7 +29,6 @@
     "FNV",
     "VEEV",
     "CIEN",
-    "ILMN",
     "DXCM",
     "ATI",
     "VRSK",
@@ -39,9 +38,9 @@
     "MANH",
     "RMBS",
     "CGNX",
-    "GLBE",
     "FORM",
+    "EXPO",
     "PAY",
-    "EXPO"
+    "OSW"
   ]
 }
